@@ -10,8 +10,6 @@ maintainers = [{name = "Breezy Developers", email = "team@breezy-vcs.org"}]
 license = "GPL-2.0-or-later"
 classifiers = [
     "Development Status :: 6 - Mature",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -21,7 +19,7 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: PyPy",
     "Operating System :: POSIX",
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dynamic = ["version"]
 dependencies = []
 
@@ -64,7 +62,7 @@ ignore = [
 ]
 
 [tool.ruff]
-target-version = "py38"
+target-version = "py311"
 line-length = 79
 
 [tool.ruff.lint.pydocstyle]
@@ -77,7 +75,7 @@ dev = [
 ]
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
@@ -102,8 +100,6 @@ before-build = "pip install -U setuptools-rust && yum -y install libatomic && cu
 archs = ["auto", "universal2", "x86_64", "arm64"]
 before-all = "rustup target add x86_64-apple-darwin aarch64-apple-darwin"
 skip = """\
-    cp39-macosx_x86_64 cp39-macosx_universal2 \
-    cp310-macosx_x86_64 cp310-macosx_universal2 \
     cp311-macosx_x86_64 cp311-macosx_universal2 \
     cp312-macosx_x86_64 cp312-macosx_universal2 \
     cp313-macosx_x86_64 cp313-macosx_universal2

@@ -1,7 +1,8 @@
 """Type stubs for the Rust implementation of patiencediff."""
 
 import difflib
-from typing import Any, Callable, Literal, Sequence
+from collections.abc import Callable, Sequence
+from typing import Any, Literal
 
 class PatienceSequenceMatcher_rs(difflib.SequenceMatcher):
     """Python wrapper for patiencediff SequenceMatcher implemented in Rust.

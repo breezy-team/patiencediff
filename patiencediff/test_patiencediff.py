@@ -20,7 +20,8 @@ import os
 import shutil
 import tempfile
 import unittest
-from typing import Any, Callable, List, Sequence, Tuple, Type
+from collections.abc import Callable, Sequence
+from typing import Any
 
 import patiencediff
 
@@ -30,13 +31,13 @@ from . import _patiencediff_py
 class TestPatienceDiffLib(unittest.TestCase):
     def setUp(self) -> None:
         super().setUp()
-        self._unique_lcs: Callable[..., List[Tuple[int, int]]] = (
+        self._unique_lcs: Callable[..., list[tuple[int, int]]] = (
             _patiencediff_py.unique_lcs_py
         )
         self._recurse_matches: Callable[..., None] = (
             _patiencediff_py.recurse_matches_py
         )
-        self._PatienceSequenceMatcher: Type[difflib.SequenceMatcher] = (
+        self._PatienceSequenceMatcher: type[difflib.SequenceMatcher] = (
             _patiencediff_py.PatienceSequenceMatcher_py
         )
 
@@ -68,9 +69,9 @@ class TestPatienceDiffLib(unittest.TestCase):
 
     def test_recurse_matches(self) -> None:
         def test_one(
-            a: Sequence[Any], b: Sequence[Any], matches: List[Tuple[int, int]]
+            a: Sequence[Any], b: Sequence[Any], matches: list[tuple[int, int]]
         ) -> None:
-            test_matches: List[Tuple[int, int]] = []
+            test_matches: list[tuple[int, int]] = []
             self._recurse_matches(a, b, 0, 0, len(a), len(b), test_matches, 10)
             self.assertEqual(test_matches, matches)
 
@@ -107,7 +108,7 @@ class TestPatienceDiffLib(unittest.TestCase):
         self,
         a: Sequence[Any],
         b: Sequence[Any],
-        expected_blocks: List[Tuple[int, int, int]],
+        expected_blocks: list[tuple[int, int, int]],
     ) -> None:
         """Check that the sequence matcher returns the correct blocks.
 
@@ -208,7 +209,7 @@ class TestPatienceDiffLib(unittest.TestCase):
 
     def test_opcodes(self) -> None:
         def chk_ops(
-            a: Sequence[Any], b: Sequence[Any], expected_codes: List[Any]
+            a: Sequence[Any], b: Sequence[Any], expected_codes: list[Any]
         ) -> None:
             s = self._PatienceSequenceMatcher(None, a, b)
             self.assertEqual(expected_codes, s.get_opcodes())
@@ -327,7 +328,7 @@ class TestPatienceDiffLib(unittest.TestCase):
         def chk_ops(
             a: Sequence[Any],
             b: Sequence[Any],
-            expected_codes: List[Any],
+            expected_codes: list[Any],
             n: int = 3,
         ) -> None:
             s = self._PatienceSequenceMatcher(None, a, b)
@@ -541,7 +542,7 @@ pynff pzq_zxqve(Pbzznaq):
 class TestPatienceDiffLibFiles(unittest.TestCase):
     def setUp(self) -> None:
         super().setUp()
-        self._PatienceSequenceMatcher: Type[difflib.SequenceMatcher] = (
+        self._PatienceSequenceMatcher: type[difflib.SequenceMatcher] = (
             _patiencediff_py.PatienceSequenceMatcher_py
         )
         self.test_dir = tempfile.mkdtemp()

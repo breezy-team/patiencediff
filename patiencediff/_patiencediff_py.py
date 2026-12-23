@@ -16,15 +16,9 @@
 
 import difflib
 from bisect import bisect
+from collections.abc import Callable, Hashable, Sequence
 from typing import (
-    Callable,
-    Dict,
     Generic,
-    Hashable,
-    List,
-    Optional,
-    Sequence,
-    Tuple,
     TypeVar,
 )
 
@@ -36,7 +30,7 @@ class MaxRecursionDepth(Exception):
         super().__init__("max recursion depth reached")
 
 
-def unique_lcs_py(a: Sequence[T], b: Sequence[T]) -> List[Tuple[int, int]]:
+def unique_lcs_py(a: Sequence[T], b: Sequence[T]) -> list[tuple[int, int]]:
     """Find the longest common subset for unique lines.
 
     :param a: An indexable object (such as string or list of strings)
@@ -52,7 +46,7 @@ def unique_lcs_py(a: Sequence[T], b: Sequence[T]) -> List[Tuple[int, int]]:
     """
     # set index[line in a] = position of line in a unless
     # a is a duplicate, in which case it's set to None
-    index: Dict[T, Optional[int]] = {}
+    index: dict[T, int | None] = {}
     for i, line in enumerate(a):
         if line in index:
             index[line] = None
@@ -61,8 +55,8 @@ def unique_lcs_py(a: Sequence[T], b: Sequence[T]) -> List[Tuple[int, int]]:
     # make btoa[i] = position of line i in a, unless
     # that line doesn't occur exactly once in both,
     # in which case it's set to None
-    btoa: List[Optional[int]] = [None] * len(b)
-    index2: Dict[T, int] = {}
+    btoa: list[int | None] = [None] * len(b)
+    index2: dict[T, int] = {}
     for pos, line in enumerate(b):
         next = index.get(line)
         if next is not None:
@@ -76,9 +70,9 @@ def unique_lcs_py(a: Sequence[T], b: Sequence[T]) -> List[Tuple[int, int]]:
                 btoa[pos] = next
     # this is the Patience sorting algorithm
     # see http://en.wikipedia.org/wiki/Patience_sorting
-    backpointers: List[Optional[int]] = [None] * len(b)
-    stacks: List[int] = []
-    lasts: List[int] = []
+    backpointers: list[int | None] = [None] * len(b)
+    stacks: list[int] = []
+    lasts: list[int] = []
     k: int = 0
     for bpos, apos in enumerate(btoa):
         if apos is None:
@@ -108,7 +102,7 @@ def unique_lcs_py(a: Sequence[T], b: Sequence[T]) -> List[Tuple[int, int]]:
     if len(lasts) == 0:
         return []
     result = []
-    m: Optional[int] = lasts[-1]
+    m: int | None = lasts[-1]
     while m is not None:
         result.append((btoa[m], m))
         m = backpointers[m]
@@ -123,7 +117,7 @@ def recurse_matches_py(
     blo: int,
     ahi: int,
     bhi: int,
-    answer: List[Tuple[int, int]],
+    answer: list[tuple[int, int]],
     maxrecursion: int,
 ) -> None:
     """Find all of the matching text in the lines of a and b.
@@ -210,16 +204,16 @@ def recurse_matches_py(
 
 
 def _collapse_sequences(
-    matches: List[Tuple[int, int]],
-) -> List[Tuple[int, int, int]]:
+    matches: list[tuple[int, int]],
+) -> list[tuple[int, int, int]]:
     """Find sequences of lines.
 
     Given a sequence of [(line_in_a, line_in_b),]
     find regions where they both increment at the same time
     """
     answer = []
-    start_a: Optional[int] = None
-    start_b: Optional[int] = None
+    start_a: int | None = None
+    start_b: int | None = None
     length = 0
     for i_a, i_b in matches:
         if (
@@ -242,7 +236,7 @@ def _collapse_sequences(
     return answer
 
 
-def _check_consistency(answer: List[Tuple[int, int, int]]) -> None:
+def _check_consistency(answer: list[tuple[int, int, int]]) -> None:
     # For consistency sake, make sure all matches are only increasing
     next_a = -1
     next_b = -1
@@ -262,11 +256,11 @@ class PatienceSequenceMatcher_py(difflib.SequenceMatcher, Generic[T]):
     # These are inherited from difflib.SequenceMatcher
     a: Sequence[T]
     b: Sequence[T]
-    matching_blocks: Optional[List[difflib.Match]]
+    matching_blocks: list[difflib.Match] | None
 
     def __init__(
         self,
-        isjunk: Optional[Callable[[T], bool]] = None,
+        isjunk: Callable[[T], bool] | None = None,
         a: Sequence[T] = "",  # type: ignore[assignment]
         b: Sequence[T] = "",  # type: ignore[assignment]
     ) -> None:
@@ -276,7 +270,7 @@ class PatienceSequenceMatcher_py(difflib.SequenceMatcher, Generic[T]):
             )
         difflib.SequenceMatcher.__init__(self, isjunk, a, b)
 
-    def get_matching_blocks(self) -> List[difflib.Match]:
+    def get_matching_blocks(self) -> list[difflib.Match]:
         """Return list of triples describing matching subsequences.
 
         Each triple is of the form (i, j, n), and means that
@@ -298,7 +292,7 @@ class PatienceSequenceMatcher_py(difflib.SequenceMatcher, Generic[T]):
         if self.matching_blocks is not None:
             return self.matching_blocks
 
-        matches: List[Tuple[int, int]] = []
+        matches: list[tuple[int, int]] = []
         recurse_matches_py(
             self.a, self.b, 0, 0, len(self.a), len(self.b), matches, 10
         )
