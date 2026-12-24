@@ -16,12 +16,11 @@
 
 import difflib
 import sys
-from typing import List, Optional
 
 from . import PatienceSequenceMatcher, unified_diff_files
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     import optparse
 
     p = optparse.OptionParser(

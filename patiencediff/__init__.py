@@ -19,7 +19,7 @@ import difflib
 import os
 import sys
 import time
-from typing import Iterator, List, Optional, Sequence, Type, Union
+from collections.abc import Iterator, Sequence
 
 __all__ = [
     "PatienceSequenceMatcher",
@@ -40,11 +40,11 @@ def unified_diff(
     b: Sequence[str],
     fromfile: str = "",
     tofile: str = "",
-    fromfiledate: Union[str, float] = "",
-    tofiledate: Union[str, float] = "",
+    fromfiledate: str | float = "",
+    tofiledate: str | float = "",
     n: int = 3,
     lineterm: str = "\n",
-    sequencematcher: Optional[Type[difflib.SequenceMatcher]] = None,
+    sequencematcher: type[difflib.SequenceMatcher] | None = None,
 ) -> Iterator[str]:
     r"""Compare two sequences of lines; generate the delta as a unified diff.
 
@@ -114,8 +114,8 @@ def unified_diff(
 def unified_diff_files(
     a: str,
     b: str,
-    sequencematcher: Optional[Type[difflib.SequenceMatcher]] = None,
-) -> List[str]:
+    sequencematcher: type[difflib.SequenceMatcher] | None = None,
+) -> list[str]:
     """Generate the diff for two files."""
     # Should this actually be an error?
     if a == b:
@@ -148,7 +148,7 @@ def unified_diff_files(
     )
 
 
-PatienceSequenceMatcher: Type[difflib.SequenceMatcher]
+PatienceSequenceMatcher: type[difflib.SequenceMatcher]
 
 
 # Try to import the Rust implementation first
